@@ -4,22 +4,41 @@ import android.content.Context
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import androidx.core.content.edit
 import com.tonja.memorygame.ui.theme.MemoryGameTheme
 import kotlinx.coroutines.delay
-import androidx.compose.ui.res.painterResource
-import androidx.compose.foundation.Image
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -39,7 +58,7 @@ fun MemoryGameScreen() {
     var boardSize by remember { mutableStateOf(BoardSize.EASY) }
     var memoryGame by remember { mutableStateOf(MemoryGame(boardSize)) }
     var cards by remember { mutableStateOf(memoryGame.cards.toMutableList()) }
-    var secondsElapsed by remember { mutableStateOf(0) }
+    var secondsElapsed by remember { mutableIntStateOf(0) }
     var isRunning by remember { mutableStateOf(true) }
 
     val context = LocalContext.current
@@ -83,7 +102,7 @@ fun MemoryGameScreen() {
 
         LazyVerticalGrid(
             columns = GridCells.Fixed(boardSize.getWidth()),
-            modifier = Modifier.padding(8.dp)
+            modifier = Modifier.weight(1f).padding(8.dp)
         ) {
             itemsIndexed(cards) { index, card ->
                 MemoryCardItem(card = card) {
@@ -95,7 +114,7 @@ fun MemoryGameScreen() {
                             isRunning = false
                             if (secondsElapsed < bestTime) {
                                 bestTime = secondsElapsed
-                                prefs.edit().putInt("best_${boardSize.name}", bestTime).apply()
+                                prefs.edit { putInt("best_${boardSize.name}", bestTime) }
                             }
                         }
                     }
