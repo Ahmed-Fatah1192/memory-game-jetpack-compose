@@ -5,10 +5,10 @@ A memory-matching card game for Android, built with Kotlin and Jetpack Compose. 
 ## Features
 
 - **Three difficulty levels** (Easy, Medium, Hard) with different grid sizes and pair counts
-- **Custom card images** — 12 unique images used across difficulties
-- **Move counter** — tracks total flips per game
-- **Live timer** — counts elapsed time during play
-- **Best time persistence** — saves your fastest clear time per difficulty locally on the device (via `SharedPreferences`), so it's remembered even after closing the app
+- **Custom card images** 12 unique images used across difficulties
+- **Move counter** tracks total flips per game
+- **Live timer** counts elapsed time during play
+- **Best time persistence** saves your fastest clear time per difficulty locally on the device (via `SharedPreferences`), so it's remembered even after closing the app
 - Standard memory-game matching rules: flip two cards, if they match they stay face-up, if not they flip back down on your next move
 
 ## Tech Stack
